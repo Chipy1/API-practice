@@ -40,3 +40,25 @@ resumes = [
     Только удалёнка. Зарплата от 210 000.
     """
 ]
+
+# Тестовые вакансии
+vacancy_1 = """
+Компания TechFlow ищет Senior Python Developer.
+Обязательно: Python 5+ лет, FastAPI или Django, PostgreSQL, Docker.
+Желательно: Kubernetes, опыт с микросервисами, Redis.
+Условия: гибрид (Москва), зарплата до 400 000 рублей, ДМС.
+"""
+
+vacancy_2 = """
+Ищем Middle Data Scientist в e-commerce стартап.
+Требования: Python, pandas, scikit-learn, опыт построения ML-моделей от 2 лет.
+Плюсом будет: PyTorch, опыт с рекомендательными системами, A/B-тесты.
+Полная удалёнка, зарплата до 220 000. Команда 5 человек.
+"""
+
+vacancy_3 = """
+Frontend Developer (React) — продуктовая компания в сфере EdTech.
+Must have: React, TypeScript, REST API, опыт от 1 года.
+Nice to have: Next.js, тестирование (Jest), Storybook.
+Офис в СПб или удалёнка, вилка 150 000 – 200 000.
+"""

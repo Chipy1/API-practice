@@ -100,3 +100,84 @@ def concurrent_parse_resumes(resumes) -> dict | None:
     
     return results
     
+def match_candidates(vacancy: dict, candidates: list) -> list:
+    """
+    Подбирает кандидатов из списка по совпадению навыков.
+
+    Args:
+        vacancy: Разобранная вакансия (результат parse_vacancy)
+        candidates: Список разобранных резюме (результаты parse_resume)
+
+    Returns:
+        Список подходящих кандидатов с указанием совпавших навыков
+    """
+    # TODO: Реализуйте функцию
+    # Подсказки:
+    # 1. Возьмите required_skills из vacancy
+    # 2. Для каждого кандидата найдите пересечение его skills с required_skills
+    # 3. Верните кандидатов, у которых совпало >= 2 навыков
+    # 4. В возвращаемый словарь добавьте поле matched_skills
+
+    pass
+
+def parse_vacancy(text: str) -> dict | None:
+    """
+    Извлекает структурированные данные из текста вакансии.
+
+    Args:
+        text: Текст вакансии в произвольном формате
+
+    Returns:
+        Словарь с полями position, company, required_skills,
+        nice_to_have, experience_required, salary_to, work_format
+        или None при ошибке
+    """
+    # TODO: Реализуйте функцию
+    # Подсказки:
+    # 1. Системный промпт: опишите роль и схему JSON
+    # 2. Не забудьте слово JSON в системном промпте!
+    # 3. Передайте text в user-сообщение
+    # 4. Используйте response_format={'type': 'json_object'}
+    # 5. Верните json.loads(response.choices[0].message.content)
+
+    
+
+    system_prompt = """
+        You are an HR assistant. Extract data from vacancy  and return strictly in JSON format.
+
+        Schema:
+        {
+            "name": string,
+            "experience_years": number,
+            "skills": [string],
+            "target_position": string,
+            "salary_from": number or null,
+            "work_format": string
+        }
+
+        IMPORTANT:
+        work_format MUST be exactly one of:
+        - "remote"
+        - "office"
+        - "hybrid"
+
+        If the work format cannot be determined, return null.
+        Do not invent or use other values.
+        """
+    try:
+        response = client.chat.completions.create(
+            model=api_llm_model,
+            messages=[
+                {'role': 'system', 'content': system_prompt},
+                {'role': 'user', 'content': f'Parse resume:\n{text}'}
+            ],
+            response_format={'type': 'json_object'}
+        )
+        return json.loads(response.choices[0].message.content)
+    except _exceptions.RateLimitError as e:
+        print(f'Request rate limit hit. Waiting 10s... ({e})')
+        time.sleep(10)
+        return None
+    except Exception as e:
+        print(f'Error: {e}')
+        return None
